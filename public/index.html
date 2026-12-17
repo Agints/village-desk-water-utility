@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Village Desk Water Utility Lite</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">WU</div>
+      <div>
+        <h1>Village Desk Water Utility Lite</h1>
+        <p>Open-Source Municipal Usage &amp; Service Portal</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="usage" role="tab" aria-selected="true">Account &amp; Usage</button>
+        <button class="tab" data-view="intake" role="tab" aria-selected="false">Meter-Check &amp; Service</button>
+        <button class="tab" data-view="queue" role="tab" aria-selected="false">Service Queue</button>
+      </nav>
+      <a class="btn btn-secondary" href="/api/usage.csv" download>Usage CSV</a>
+      <a class="btn btn-secondary" href="/api/service-requests.csv" download>Requests CSV</a>
+    </div>
+  </header>
+
+  <section id="conservation-banner" class="banner" aria-live="polite"></section>
+
+  <main class="stage">
+    <section id="view-usage" class="panel active">
+      <div class="toolbar">
+        <label class="inline-label">
+          <span>Select Synthetic Account</span>
+          <select id="account-select"></select>
+        </label>
+        <div id="account-meta" class="account-meta"></div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-label">Months Recorded</span>
+          <strong id="u-months">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Total Usage (Gal)</span>
+          <strong id="u-total">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Monthly Average (Gal)</span>
+          <strong id="u-avg">0</strong>
+        </div>
+      </div>
+      <div id="usage-bars" class="usage-bars"></div>
+    </section>
+
+    <section id="view-intake" class="panel">
+      <h2>Submit Meter-Check or Utility Service Request</h2>
+      <form id="sr-form" class="form-grid">
+        <label>
+          <span>Request Type</span>
+          <select name="request_type" id="sr-type" required></select>
+        </label>
+        <label>
+          <span>Account Number (Optional)</span>
+          <input name="account_number" type="text" placeholder="e.g., WU-1001" />
+        </label>
+        <label class="span-2">
+          <span>Service Address</span>
+          <input name="service_address" type="text" required minlength="3" placeholder="e.g., 142 Sycamore Ln" />
+        </label>
+        <label class="span-2">
+          <span>Details</span>
+          <textarea name="description" rows="3" required minlength="5" placeholder="Describe the meter check or service issue..."></textarea>
+        </label>
+        <label>
+          <span>Contact Name</span>
+          <input name="contact_name" type="text" placeholder="Full name" />
+        </label>
+        <label>
+          <span>Contact Phone</span>
+          <input name="contact_phone" type="text" placeholder="555-0100" />
+        </label>
+        <div class="span-2 form-actions">
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+          <span id="sr-feedback" class="feedback"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-queue" class="panel">
+      <h2>Utility Service Request Queue</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Account &amp; Address</th>
+              <th>Request Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="sr-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Village Desk Water Utility Lite (Apache 2.0) — Built by <a href="https://agints.com" target="_blank" rel="noopener">agints.</a></span>
+    <span>Synthetic municipal usage records — no live AMI or CIS billing connectors in Lite</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

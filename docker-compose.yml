@@ -1,0 +1,16 @@
+services:
+  village-desk-water-utility-lite:
+    build: .
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - DB_PATH=/app/data/water-utility.db
+    volumes:
+      - water_utility_data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  water_utility_data:
